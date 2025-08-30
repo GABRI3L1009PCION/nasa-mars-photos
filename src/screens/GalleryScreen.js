@@ -56,13 +56,8 @@ export default function GalleryScreen({ navigation }) {
         [page]
     );
 
-    React.useEffect(() => {
-        load(true);
-    }, []);
-
-    React.useEffect(() => {
-        if (page > 1) load(false);
-    }, [page]);
+    React.useEffect(() => { load(true); }, []);
+    React.useEffect(() => { if (page > 1) load(false); }, [page]);
 
     const loadMore = () => {
         if (loading || loadingMore || refreshing) return;
@@ -98,11 +93,15 @@ export default function GalleryScreen({ navigation }) {
                 data={photos}
                 keyExtractor={(item) => String(item.id)}
                 renderItem={renderItem}
-                numColumns={2}
+                numColumns={2}               // pon 1 si prefieres cards grandes en una sola columna
                 onEndReachedThreshold={0.4}
                 onEndReached={loadMore}
-                contentContainerStyle={{ padding: theme.spacing(1), gap: theme.spacing(1) }}
-                columnWrapperStyle={{ gap: theme.spacing(1) }}
+                showsVerticalScrollIndicator={false}
+                contentContainerStyle={{
+                    padding: theme.spacing(1.5),
+                    gap: theme.spacing(1.5),
+                }}
+                columnWrapperStyle={{ gap: theme.spacing(1.5) }}
                 ListFooterComponent={
                     loadingMore ? <ActivityIndicator style={{ margin: 16 }} /> : null
                 }
@@ -113,13 +112,14 @@ export default function GalleryScreen({ navigation }) {
                         onRefresh={() => load(true)}
                     />
                 }
+                ListEmptyComponent={
+                    !loading && !error ? (
+                        <View style={styles.center}>
+                            <Text style={styles.help}>No hay resultados para esta fecha.</Text>
+                        </View>
+                    ) : null
+                }
             />
-
-            {!photos?.length && !loading && !error && (
-                <View style={styles.center}>
-                    <Text style={styles.help}>No hay resultados para esta fecha.</Text>
-                </View>
-            )}
         </View>
     );
 }
@@ -143,4 +143,4 @@ const styles = StyleSheet.create({
         borderColor: theme.colors.danger,
     },
     errorText: { color: theme.colors.text },
-});
+})

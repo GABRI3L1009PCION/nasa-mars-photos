@@ -31,6 +31,12 @@ const styles = StyleSheet.create({
         overflow: 'hidden',
         borderWidth: 1,
         borderColor: theme.colors.border,
+        // sombras
+        elevation: 6, // Android
+        shadowColor: '#000', // iOS
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.25,
+        shadowRadius: 10,
     },
     image: {
         width: '100%',
@@ -42,14 +48,13 @@ const styles = StyleSheet.create({
     },
     badge: {
         alignSelf: 'flex-start',
-        backgroundColor: theme.colors.card,
-        paddingHorizontal: 8,
-        paddingVertical: 2,
+        backgroundColor: theme.colors.accent, // antes: theme.colors.card
+        paddingHorizontal: 10,
+        paddingVertical: 3,
         borderRadius: 999,
-        borderWidth: 1,
-        borderColor: theme.colors.border,
+        borderWidth: 0, // quitamos borde
     },
-    badgeText: { color: theme.colors.accent, fontSize: 12, fontWeight: '600' },
-    title: { color: theme.colors.text, fontSize: 14, fontWeight: '700' },
+    badgeText: { color: '#0b0b0b', fontSize: 12, fontWeight: '700' },
+    title: { color: theme.colors.text, fontSize: 16, fontWeight: '800' }, // antes 14/700
     caption: { color: theme.colors.subtext, fontSize: 12 },
 });
